@@ -4,10 +4,7 @@ import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { Hijo } from "./contador/hijo/hijo";
 import { increment, decrement } from './contador/contador.actions';
-
-interface AppState {
-  contador: number;
-}
+import { selectContadorState, AppState } from './contador/contador.selectors';
 
 @Component({
   selector: 'app-root',
@@ -21,7 +18,7 @@ export class App {
   contador$: Observable<number>;
 
   constructor(private store: Store<AppState>) {
-    this.contador$ = this.store.select('contador');
+    this.contador$ = this.store.select(selectContadorState);
   }
 
   incrementar() {

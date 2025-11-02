@@ -3,11 +3,8 @@ import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { Nieto } from "../nieto/nieto";
-import { multiply, divide, reset } from '../contador.actions';
-
-interface AppState {
-  contador: number;
-}
+import { multiply, divide } from '../contador.actions';
+import { selectContadorState, AppState } from '../contador.selectors';
 
 @Component({
   selector: 'app-hijo',
@@ -19,18 +16,14 @@ export class Hijo {
   contador$: Observable<number>;
 
   constructor(private store: Store<AppState>) {
-    this.contador$ = this.store.select('contador');
+    this.contador$ = this.store.select(selectContadorState);
   }
 
   multiplicar() {
-    this.store.dispatch(multiply());
+    this.store.dispatch(multiply({ numero: 3 }));
   }
 
   dividir() {
-    this.store.dispatch(divide());
-  }
-
-  resetContador() {
-    this.store.dispatch(reset());
+    this.store.dispatch(divide({ numero: 2 }));
   }
 }
