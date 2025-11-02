@@ -1,25 +1,36 @@
-import { Component, input, output } from '@angular/core';
+import { Component } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 import { Nieto } from "../nieto/nieto";
+import { multiply, divide, reset } from '../contador.actions';
+
+interface AppState {
+  contador: number;
+}
 
 @Component({
   selector: 'app-hijo',
-  imports: [Nieto],
+  imports: [Nieto, AsyncPipe],
   templateUrl: './hijo.html',
 })
 export class Hijo {
 
-  contador = input.required<number>();
-  cambioContador = output<number>();
+  contador$: Observable<number>;
+
+  constructor(private store: Store<AppState>) {
+    this.contador$ = this.store.select('contador');
+  }
 
   multiplicar() {
-    this.cambioContador.emit(this.contador() * 2);
+    this.store.dispatch(multiply());
   }
 
   dividir() {
-    this.cambioContador.emit(this.contador() / 2);
+    this.store.dispatch(divide());
   }
 
-  reset() {
-    this.cambioContador.emit(0);
+  resetContador() {
+    this.store.dispatch(reset());
   }
 }

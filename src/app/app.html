@@ -2,7 +2,7 @@
   <div class="row">
     <div class="col">
       <h1>Contador</h1>
-      <h3>Valor: {{ contador() }}</h3>
+      <h3>Valor: {{ contador$ | async }}</h3>
     </div>
   </div>
 
@@ -18,7 +18,7 @@
 
   <div class="row text-center">
     <div class="col">
-      <app-hijo [contador]="contador()" (cambioContador)="contador.set($event)" />
+      <app-hijo />
     </div>
   </div>
 </div>

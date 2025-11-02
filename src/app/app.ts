@@ -1,24 +1,34 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 import { Hijo } from "./contador/hijo/hijo";
+import { increment, decrement } from './contador/contador.actions';
+
+interface AppState {
+  contador: number;
+}
 
 @Component({
   selector: 'app-root',
-  imports: [Hijo],
+  imports: [Hijo, AsyncPipe],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
   protected readonly title = signal('redux-app');
 
-  contador = signal(10);
+  contador$: Observable<number>;
 
+  constructor(private store: Store<AppState>) {
+    this.contador$ = this.store.select('contador');
+  }
 
   incrementar() {
-    this.contador.update((value) => value + 1);
+    this.store.dispatch(increment());
   }
 
   decrementar() {
-    this.contador.update((value) => value - 1);
+    this.store.dispatch(decrement());
   }
 }

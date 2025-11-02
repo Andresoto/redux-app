@@ -1,5 +1,5 @@
-<h3>Contador hijo</h3>
-<h5>{{ contador() }}</h5>
+<h3>Contador nieto</h3>
+<h5>{{ contador$ | async }}</h5>
 
 
-<button (click)="reset()" class="btn btn-danger">Reset</button>
+<button (click)="resetContador()" class="btn btn-danger">Reset</button>
